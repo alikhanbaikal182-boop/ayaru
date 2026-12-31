@@ -5,205 +5,414 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Айарушка ❤️</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;overflow-x:hidden;
- background:linear-gradient(145deg,#2b101c,#5b2638,#8b4555);
- color:#fff4e9;font-family:Georgia,serif;
- display:flex;justify-content:center;align-items:center;
- padding:35px 15px;
+* {
+  box-sizing: border-box;
 }
-.card{
- width:min(650px,100%);text-align:center;
- background:rgba(255,239,225,.09);
- border:1px solid rgba(255,255,255,.2);
- border-radius:25px;padding:35px 25px;
- box-shadow:0 15px 60px #16070c80;
- backdrop-filter:blur(10px);
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: linear-gradient(145deg, #2b101c, #5b2638, #8b4555);
+  color: #fff4e9;
+  font-family: Georgia, serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 15px;
 }
-.date{letter-spacing:4px;font-size:12px;color:#f3c9b8}
-h1{font-size:42px;margin:22px 0 10px;color:#ffe0d0}
-.subtitle{color:#f4cfc2;line-height:1.6}
-.envelope{
- margin:35px auto 20px;width:145px;height:100px;
- background:#e9b8a9;border-radius:8px;position:relative;
- cursor:pointer;display:flex;align-items:center;
- justify-content:center;color:#713747;font-size:35px;
- box-shadow:0 8px 25px #16070c66;
- transition:.4s;
+
+.card {
+  width: min(650px, 100%);
+  text-align: center;
+  background: rgba(255,239,225,.09);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 25px;
+  padding: 35px 25px;
+  box-shadow: 0 15px 60px #16070c80;
+  backdrop-filter: blur(10px);
 }
-.envelope:before{
- content:"";position:absolute;top:0;left:0;
- border-left:72px solid transparent;
- border-right:72px solid transparent;
- border-top:55px solid #f8d4c5;
+
+.date {
+  letter-spacing: 4px;
+  font-size: 12px;
+  color: #f3c9b8;
 }
-.envelope:hover{transform:scale(1.07)}
-.hint{font-size:13px;color:#edc9bd}
-#letter{display:none;text-align:left;line-height:1.9;font-size:17px}
-#letter p{margin:0 0 17px}
-#question{text-align:center;font-size:22px;margin-top:30px}
-button{
- border:0;border-radius:30px;padding:13px 24px;
- font-size:16px;cursor:pointer;margin:8px;
- background:#f4c5b5;color:#542333;
+
+h1 {
+  font-size: 42px;
+  margin: 22px 0 10px;
+  color: #ffe0d0;
 }
-#yes{background:#f5c1b4}
-#no{background:#fff0e8}
-#answer{display:none;text-align:center;font-size:23px;line-height:1.7;margin-top:25px}
-.snow{
- position:fixed;top:-15px;color:white;opacity:.8;
- pointer-events:none;animation:fall linear forwards;
+
+.subtitle {
+  color: #f4cfc2;
+  line-height: 1.6;
 }
-@keyframes fall{to{transform:translateY(110vh);opacity:.1}}
-.heart{
- position:fixed;bottom:-20px;pointer-events:none;
- animation:rise 4s ease-out forwards;
+
+.envelope {
+  margin: 35px auto 20px;
+  width: 145px;
+  height: 100px;
+  background: #e9b8a9;
+  border-radius: 8px;
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #713747;
+  font-size: 35px;
+  box-shadow: 0 8px 25px #16070c66;
+  transition: .4s;
 }
-@keyframes rise{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+
+.envelope:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 72px solid transparent;
+  border-right: 72px solid transparent;
+  border-top: 55px solid #f8d4c5;
+}
+
+.envelope:hover {
+  transform: scale(1.07);
+}
+
+.hint {
+  font-size: 13px;
+  color: #edc9bd;
+}
+
+#letter {
+  display: none;
+  text-align: left;
+  line-height: 1.9;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+#letter p {
+  margin: 0 0 17px;
+  min-height: 0;
+}
+
+#apology {
+  display: none;
+}
+
+#question {
+  display: none;
+  text-align: center;
+  font-size: 22px;
+  margin-top: 30px;
+}
+
+button {
+  border: 0;
+  border-radius: 30px;
+  padding: 13px 24px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 8px;
+  background: #f4c5b5;
+  color: #542333;
+}
+
+#yes {
+  background: #f5c1b4;
+}
+
+#no {
+  background: #fff0e8;
+}
+
+#answer {
+  display: none;
+  text-align: center;
+  font-size: 23px;
+  line-height: 1.7;
+  margin-top: 25px;
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.snow {
+  position: fixed;
+  top: -15px;
+  color: white;
+  opacity: .8;
+  pointer-events: none;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity: .1;
+  }
+}
+
+.heart {
+  position: fixed;
+  bottom: -20px;
+  pointer-events: none;
+  animation: rise 4s ease-out forwards;
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-110vh) rotate(30deg);
+    opacity: 0;
+  }
+}
+
+@media(max-width:480px) {
+  .card {
+    padding: 28px 18px;
+  }
+
+  h1 {
+    font-size: 35px;
+  }
+
+  #letter {
+    font-size: 16px;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <div class="card">
- <div class="date">1 ҚАҢТАР · 2027</div>
- <h1>Айарушка ❤️</h1>
- <div class="subtitle">Жаңа жыл алдында саған айтқым келген сөздерім бар.</div>
 
- <div class="envelope" id="envelope" onclick="openLetter()">💌</div>
- <div class="hint" id="hint">Хатты ашу үшін бас ❤️</div>
+  <div class="date">1 ҚАҢТАР · 2027</div>
 
- <div id="letter">
-  <p id="greeting"></p>
-  
-<div id="apology" style="display:none">
-  <p id="p1"></p>
-  <p id="p2"></p>
-  <p id="p3"></p>
-  <p id="p4"></p>
-  <p id="p5"></p>
+  <h1>Айарушка ❤️</h1>
 
-  <div id="question" style="display:none">
-    Кешіресің бе мені?
-    <div>
-      <button id="yes" onclick="yesAnswer()">Иаааа ❤️</button>
-      <button id="no" onmouseenter="moveNo()" onclick="moveNo()">Жоқ</button>
-    </div>
+  <div class="subtitle">
+    Жаңа жыл алдында саған айтқым келген сөздерім бар.
   </div>
-</div>
 
-   <p>Шынымды айтсам, 2026 жылдың жазында танысқан кезімізден бері сені талай рет ренжіткенімді түсінемін. Кейде сөзіммен немесе әрекетіммен көңіліңе тиген болсам, кешірші мені.</p>
-
-   <p>Қазір бұрынғыдай араласпай кеткеніміз маған оңай емес. Бірақ соған қарамастан, саған деген сезімім өзгерген жоқ. Мен сені қатты жақсы көремін. Сен мен үшін өте қымбат жансың.</p>
-
-   <p>Өткенді өзгерте алмаймын, бірақ қателіктерімді түсініп, бәрін дұрыстауға тырыса аламын. Егер сен де қаласаң, осы жаңа жылда бәрін қайтадан бастап, бір-бірімізді жақсырақ түсінуге мүмкіндік берсек деймін.</p>
-
-   <p>Саған тек жақсылық тілеймін. Осы сөздерімді шын жүрегімнен жазғанымды біл.</p>
-
-   <p>Сені өзім приваткадан алып тастадым. Өзім бірінші болып «давай, удачи» дедім. Қызғанғандықтан солай істедім. Олай істегенім үшін қатты өкінемін. Мені кешірші, кешіре алсаң</p>
-
-   <div id="question">
-    Кешіресің бе мені?
-    <div>
-     <button id="yes" onclick="yesAnswer()">Иаааа ❤️</button>
-     <button id="no" onmouseenter="moveNo()" onclick="moveNo()">Жоқ</button>
-    </div>
-   </div>
+  <div class="envelope" id="envelope" onclick="openLetter()">
+    💌
   </div>
- </div>
 
- <div id="answer">
-  Рақмееееет, Айарушка! ❤️<br>
-  Сені қатты жақсы көремін!
- </div>
+  <div class="hint" id="hint">
+    Хатты ашу үшін бас ❤️
+  </div>
+
+  <div id="letter">
+
+    <p id="greeting"></p>
+
+    <div id="apology">
+
+      <p id="p1"></p>
+      <p id="p2"></p>
+      <p id="p3"></p>
+      <p id="p4"></p>
+      <p id="p5"></p>
+
+      <div id="question">
+        Кешіресің бе мені?
+
+        <div>
+          <button id="yes" onclick="yesAnswer()">
+            Иаааа ❤️
+          </button>
+
+          <button id="no" onmouseenter="moveNo()" onclick="moveNo()">
+            Жоқ
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div id="answer">
+    Рақмееееет, Айарушка! ❤️<br>
+    Сені қатты жақсы көремін!
+  </div>
+
 </div>
 
 <script>
-let opened=false;
-function typeText(element,text,speed,done){
- let i=0;
- element.textContent="";
- function next(){
-  if(i<text.length){
-   element.textContent+=text.charAt(i++);
-   setTimeout(next,speed);
-  }else if(done)done();
- }
- next();
-}
 
-function openLetter(){
- if(opened)return;
- opened=true;
+// Печать текста по буквам
+function typeText(element, text, speed, done) {
+  let i = 0;
 
- document.getElementById("envelope").style.display="none";
- document.getElementById("hint").style.display="none";
- document.getElementById("letter").style.display="block";
+  element.textContent = "";
 
- const greeting="Жаңа жылыңмен, Айару! ❤️ Ешқашан ауырма, саған зор денсаулық тілеймін. Сабақтарыңды жақсы оқып, алға қойған барлық мақсатыңа жете бер. Ата-анаңды әрдайым қуантып, жүзіңнен күлкі кетпесін. Жаңа жыл саған бақыт, қуаныш және ұмытылмас әдемі сәттер сыйласын!";
+  function next() {
+    if (i < text.length) {
+      element.textContent += text.charAt(i);
+      i++;
 
- typeText(document.getElementById("greeting"),greeting,35,()=>{
-  setTimeout(()=>{
-   document.getElementById("apology").style.display="block";
-
-   const paragraphs=[
-    "Шынымды айтсам, 2026 жылдың жазында танысқан кезімізден бері сені талай рет ренжіткенімді түсінемін. Кейде сөзіммен немесе әрекетіммен көңіліңе тиген болсам, кешірші мені.",
-    "Қазір бұрынғыдай араласпай кеткеніміз маған оңай емес. Бірақ соған қарамастан, саған деген сезімім өзгерген жоқ. Мен сені қатты жақсы көремін. Сен мен үшін өте қымбат жансың.",
-    "Өткенді өзгерте алмаймын, бірақ қателіктерімді түсініп, бәрін дұрыстауға тырыса аламын. Егер сен де қаласаң, осы жаңа жылда бәрін қайтадан бастап, бір-бірімізді жақсырақ түсінуге мүмкіндік берсек деймін.",
-    "Саған тек жақсылық тілеймін. Осы сөздерімді шын жүрегімнен жазғанымды біл.",
-    "Сені өзім приваткадан алып тастадым. Өзім бірінші болып «давай, удачи» дедім. Қызғанғандықтан солай істедім. Олай істегенім үшін қатты өкінемін. Мені кешірші, кешіре алсаң"
-   ];
-
-   function typeParagraph(index){
-    if(index>=paragraphs.length){
-     document.getElementById("question").style.display="block";
-     return;
+      setTimeout(next, speed);
+    } else {
+      if (done) done();
     }
+  }
 
-    typeText(
-     document.getElementById("p"+(index+1)),
-     paragraphs[index],
-     35,
-     ()=>{
-      setTimeout(()=>typeParagraph(index+1),700);
-     }
-    );
-   }
-
-   typeParagraph(0);
-  },3000);
- });
+  next();
 }
 
-function moveNo(){
- const b=document.getElementById("no");
- b.style.position="relative";
- b.style.left=(Math.random()*140-70)+"px";
- b.style.top=(Math.random()*60-30)+"px";
+// Открытие письма
+let opened = false;
+
+function openLetter() {
+  if (opened) return;
+
+  opened = true;
+
+  document.getElementById("envelope").style.display = "none";
+  document.getElementById("hint").style.display = "none";
+  document.getElementById("letter").style.display = "block";
+
+  // Первый текст
+  const greeting =
+    "Жаңа жылыңмен, Айару! ❤️ Ешқашан ауырма, саған зор денсаулық тілеймін. Сабақтарыңды жақсы оқып, алға қойған барлық мақсатыңа жете бер. Ата-анаңды әрдайым қуантып, жүзіңнен күлкі кетпесін. Жаңа жыл саған бақыт, қуаныш және ұмытылмас әдемі сәттер сыйласын!";
+
+  typeText(
+    document.getElementById("greeting"),
+    greeting,
+    35,
+    function() {
+
+      // Пауза 3 секунды после первого текста
+      setTimeout(function() {
+
+        document.getElementById("apology").style.display = "block";
+
+        // Второй текст — все абзацы
+        const paragraphs = [
+          "Шынымды айтсам, 2026 жылдың жазында танысқан кезімізден бері сені талай рет ренжіткенімді түсінемін. Кейде сөзіммен немесе әрекетіммен көңіліңе тиген болсам, кешірші мені.",
+
+          "Қазір бұрынғыдай араласпай кеткеніміз маған оңай емес. Бірақ соған қарамастан, саған деген сезімім өзгерген жоқ. Мен сені қатты жақсы көремін. Сен мен үшін өте қымбат жансың.",
+
+          "Өткенді өзгерте алмаймын, бірақ қателіктерімді түсініп, бәрін дұрыстауға тырыса аламын. Егер сен де қаласаң, осы жаңа жылда бәрін қайтадан бастап, бір-бірімізді жақсырақ түсінуге мүмкіндік берсек деймін.",
+
+          "Саған тек жақсылық тілеймін. Осы сөздерімді шын жүрегімнен жазғанымды біл.",
+
+          "Сені өзім приваткадан алып тастадым. Өзім бірінші болып «давай, удачи» дедім. Қызғанғандықтан солай істедім. Олай істегенім үшін қатты өкінемін. Мені кешірші, кешіре алсаң."
+        ];
+
+        // Печатаем каждый абзац последовательно
+        function typeParagraph(index) {
+
+          if (index >= paragraphs.length) {
+
+            // После последнего абзаца показываем вопрос
+            document.getElementById("question").style.display = "block";
+
+            return;
+          }
+
+          const paragraphElement =
+            document.getElementById("p" + (index + 1));
+
+          typeText(
+            paragraphElement,
+            paragraphs[index],
+            35,
+            function() {
+
+              // Небольшая пауза между абзацами
+              setTimeout(function() {
+                typeParagraph(index + 1);
+              }, 700);
+
+            }
+          );
+        }
+
+        typeParagraph(0);
+
+      }, 3000);
+
+    }
+  );
 }
-function yesAnswer(){
- document.getElementById("question").style.display="none";
- document.getElementById("answer").style.display="block";
- for(let i=0;i<25;i++){
-  setTimeout(()=>{
-   const h=document.createElement("div");
-   h.className="heart";h.textContent="❤️";
-   h.style.left=Math.random()*100+"vw";
-   h.style.fontSize=(18+Math.random()*25)+"px";
-   document.body.appendChild(h);
-   setTimeout(()=>h.remove(),4000);
-  },i*100);
- }
+
+// Кнопка «Жоқ» перемещается
+function moveNo() {
+  const button = document.getElementById("no");
+
+  button.style.position = "relative";
+  button.style.left = (Math.random() * 140 - 70) + "px";
+  button.style.top = (Math.random() * 60 - 30) + "px";
 }
-setInterval(()=>{
- const s=document.createElement("div");
- s.className="snow";s.textContent="❄";
- s.style.left=Math.random()*100+"vw";
- s.style.fontSize=(10+Math.random()*15)+"px";
- s.style.animationDuration=(5+Math.random()*6)+"s";
- document.body.appendChild(s);
- setTimeout(()=>s.remove(),11000);
-},250);
+
+// Кнопка «Иаааа»
+function yesAnswer() {
+
+  document.getElementById("question").style.display = "none";
+  document.getElementById("answer").style.display = "block";
+
+  // Плавающие сердечки
+  for (let i = 0; i < 25; i++) {
+
+    setTimeout(function() {
+
+      const heart = document.createElement("div");
+
+      heart.className = "heart";
+      heart.textContent = "❤️";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (18 + Math.random() * 25) + "px";
+
+      document.body.appendChild(heart);
+
+      setTimeout(function() {
+        heart.remove();
+      }, 4000);
+
+    }, i * 100);
+
+  }
+}
+
+// Падающий снег
+setInterval(function() {
+
+  const snow = document.createElement("div");
+
+  snow.className = "snow";
+  snow.textContent = "❄";
+
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.fontSize = (10 + Math.random() * 15) + "px";
+  snow.style.animationDuration = (5 + Math.random() * 6) + "s";
+
+  document.body.appendChild(snow);
+
+  setTimeout(function() {
+    snow.remove();
+  }, 11000);
+
+}, 250);
+
 </script>
+
 </body>
 </html>
