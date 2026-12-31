@@ -75,7 +75,23 @@ button{
 
  <div id="letter">
   <p id="greeting"></p>
-  <div id="apology" style="display:none">
+  
+<div id="apology" style="display:none">
+  <p id="p1"></p>
+  <p id="p2"></p>
+  <p id="p3"></p>
+  <p id="p4"></p>
+  <p id="p5"></p>
+
+  <div id="question" style="display:none">
+    Кешіресің бе мені?
+    <div>
+      <button id="yes" onclick="yesAnswer()">Иаааа ❤️</button>
+      <button id="no" onmouseenter="moveNo()" onclick="moveNo()">Жоқ</button>
+    </div>
+  </div>
+</div>
+
    <p>Шынымды айтсам, 2026 жылдың жазында танысқан кезімізден бері сені талай рет ренжіткенімді түсінемін. Кейде сөзіммен немесе әрекетіммен көңіліңе тиген болсам, кешірші мені.</p>
 
    <p>Қазір бұрынғыдай араласпай кеткеніміз маған оңай емес. Бірақ соған қарамастан, саған деген сезімім өзгерген жоқ. Мен сені қатты жақсы көремін. Сен мен үшін өте қымбат жансың.</p>
@@ -115,19 +131,50 @@ function typeText(element,text,speed,done){
  }
  next();
 }
+
 function openLetter(){
  if(opened)return;
  opened=true;
+
  document.getElementById("envelope").style.display="none";
  document.getElementById("hint").style.display="none";
  document.getElementById("letter").style.display="block";
+
  const greeting="Жаңа жылыңмен, Айару! ❤️ Ешқашан ауырма, саған зор денсаулық тілеймін. Сабақтарыңды жақсы оқып, алға қойған барлық мақсатыңа жете бер. Ата-анаңды әрдайым қуантып, жүзіңнен күлкі кетпесін. Жаңа жыл саған бақыт, қуаныш және ұмытылмас әдемі сәттер сыйласын!";
+
  typeText(document.getElementById("greeting"),greeting,35,()=>{
   setTimeout(()=>{
    document.getElementById("apology").style.display="block";
+
+   const paragraphs=[
+    "Шынымды айтсам, 2026 жылдың жазында танысқан кезімізден бері сені талай рет ренжіткенімді түсінемін. Кейде сөзіммен немесе әрекетіммен көңіліңе тиген болсам, кешірші мені.",
+    "Қазір бұрынғыдай араласпай кеткеніміз маған оңай емес. Бірақ соған қарамастан, саған деген сезімім өзгерген жоқ. Мен сені қатты жақсы көремін. Сен мен үшін өте қымбат жансың.",
+    "Өткенді өзгерте алмаймын, бірақ қателіктерімді түсініп, бәрін дұрыстауға тырыса аламын. Егер сен де қаласаң, осы жаңа жылда бәрін қайтадан бастап, бір-бірімізді жақсырақ түсінуге мүмкіндік берсек деймін.",
+    "Саған тек жақсылық тілеймін. Осы сөздерімді шын жүрегімнен жазғанымды біл.",
+    "Сені өзім приваткадан алып тастадым. Өзім бірінші болып «давай, удачи» дедім. Қызғанғандықтан солай істедім. Олай істегенім үшін қатты өкінемін. Мені кешірші, кешіре алсаң"
+   ];
+
+   function typeParagraph(index){
+    if(index>=paragraphs.length){
+     document.getElementById("question").style.display="block";
+     return;
+    }
+
+    typeText(
+     document.getElementById("p"+(index+1)),
+     paragraphs[index],
+     35,
+     ()=>{
+      setTimeout(()=>typeParagraph(index+1),700);
+     }
+    );
+   }
+
+   typeParagraph(0);
   },3000);
  });
 }
+
 function moveNo(){
  const b=document.getElementById("no");
  b.style.position="relative";
