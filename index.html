@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="kk">
 <head>
@@ -77,9 +78,7 @@ h1{
  border-top:55px solid #f8d4c5;
 }
 
-.envelope:hover{
- transform:scale(1.07);
-}
+.envelope:hover{transform:scale(1.07)}
 
 .hint{
  font-size:13px;
@@ -94,16 +93,11 @@ h1{
  overflow-wrap:anywhere;
 }
 
-#letter p{
- margin:0 0 17px;
-}
+#letter p{margin:0 0 17px}
 
-#apology{
- display:none;
-}
+#apology,#question{display:none}
 
 #question{
- display:none;
  text-align:center;
  font-size:22px;
  margin-top:30px;
@@ -120,13 +114,8 @@ button{
  color:#542333;
 }
 
-#yes{
- background:#f5c1b4;
-}
-
-#no{
- background:#fff0e8;
-}
+#yes{background:#f5c1b4}
+#no{background:#fff0e8}
 
 #answer{
  display:none;
@@ -146,45 +135,173 @@ button{
  line-height:1.7;
 }
 
+/* Музыкальная обложка */
+
 .music-player{
- margin-top:22px;
- padding:20px;
- background:rgba(255,255,255,.09);
- border:1px solid rgba(255,255,255,.2);
- border-radius:20px;
+ margin-top:25px;
+ padding:15px;
+ background:rgba(20,7,15,.35);
+ border:1px solid rgba(255,255,255,.18);
+ border-radius:23px;
 }
 
-.music-player h3{
- color:#ffe0d0;
- margin:0 0 15px;
- font-size:19px;
-}
-
-.music-player iframe{
- display:block;
+.cover{
+ position:relative;
  width:100%;
- height:200px;
- border:0;
- border-radius:12px;
+ aspect-ratio:1/1;
+ max-height:480px;
+ overflow:hidden;
+ border-radius:17px;
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+ padding:25px;
+ text-align:left;
+ background:
+ radial-gradient(circle at 75% 20%,#d48a86 0%,transparent 27%),
+ radial-gradient(circle at 20% 85%,#a34c60 0%,transparent 35%),
+ linear-gradient(145deg,#1a101b,#542333 55%,#a45b68);
+ box-shadow:0 12px 35px #0006;
 }
 
-.lyrics{
- font-size:19px;
- line-height:1.8;
- color:#ffe0d0;
+.cover:before{
+ content:"";
+ position:absolute;
+ width:260px;
+ height:260px;
+ border:1px solid #ffffff25;
+ border-radius:50%;
+ top:50%;
+ left:50%;
+ transform:translate(-50%,-50%);
+ box-shadow:0 0 0 25px #ffffff08,
+ 0 0 0 55px #ffffff06;
+}
+
+.cover-top,.cover-bottom,.cover-center{
+ position:relative;
+ z-index:1;
+}
+
+.cover-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ color:#f6d9d0;
+ font-size:11px;
+ letter-spacing:3px;
+}
+
+.cover-center{
  text-align:center;
- margin:20px 0 0;
+ padding:20px 0;
+}
+
+.cover-symbol{
+ font-size:65px;
+ margin-bottom:20px;
+ filter:drop-shadow(0 5px 15px #0008);
+}
+
+.cover-title{
+ font-size:clamp(25px,6vw,42px);
+ line-height:1.15;
+ color:#fff0e8;
+ text-shadow:0 3px 15px #0008;
+}
+
+.cover-artist{
+ margin-top:12px;
+ color:#e9c2ba;
+ font-size:14px;
+ letter-spacing:2px;
+}
+
+.cover-lyrics{
+ margin-top:28px;
+ font-size:clamp(17px,4vw,23px);
+ line-height:1.7;
+ color:#ffe8df;
+ font-style:italic;
+ text-shadow:0 2px 10px #0009;
+}
+
+.cover-bottom{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ color:#f0c9c0;
+ font-size:10px;
+ letter-spacing:2px;
+}
+
+.cover.playing .cover-symbol{
+ animation:record 5s linear infinite;
+}
+
+@keyframes record{
+ to{transform:rotate(360deg)}
+}
+
+.player-controls{
+ padding:20px 5px 5px;
+}
+
+.track-info{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ text-align:left;
+ margin-bottom:17px;
+}
+
+.track-name{
+ color:#ffe5dc;
+ font-size:16px;
+ font-weight:bold;
+}
+
+.track-artist{
+ color:#d9aaa9;
+ font-size:13px;
+ margin-top:5px;
+}
+
+.play-button{
+ width:55px;
+ height:55px;
+ border-radius:50%;
+ background:#f4c5b5;
+ color:#542333;
+ font-size:22px;
+ border:0;
+ flex-shrink:0;
+}
+
+.progress{
+ width:100%;
+ accent-color:#f4c5b5;
+ cursor:pointer;
+}
+
+.time-row{
+ display:flex;
+ justify-content:space-between;
+ color:#d9aaa9;
+ font-size:12px;
+ margin-top:5px;
+}
+
+.music-note{
+ color:#dcb5ae;
+ font-size:12px;
+ margin-top:17px;
 }
 
 @keyframes appear{
- from{
-  opacity:0;
-  transform:translateY(10px);
- }
- to{
-  opacity:1;
-  transform:translateY(0);
- }
+ from{opacity:0;transform:translateY(10px)}
+ to{opacity:1;transform:translateY(0)}
 }
 
 .snow{
@@ -197,10 +314,7 @@ button{
 }
 
 @keyframes fall{
- to{
-  transform:translateY(110vh);
-  opacity:.1;
- }
+ to{transform:translateY(110vh);opacity:.1}
 }
 
 .heart{
@@ -218,18 +332,12 @@ button{
 }
 
 @media(max-width:480px){
- .card{
-  padding:28px 18px;
- }
- h1{
-  font-size:35px;
- }
- #letter{
-  font-size:16px;
- }
- #answer h2{
-  font-size:22px;
- }
+ .card{padding:28px 18px}
+ h1{font-size:35px}
+ #letter{font-size:16px}
+ #answer h2{font-size:22px}
+ .cover{padding:19px}
+ .cover-symbol{font-size:50px}
 }
 </style>
 </head>
@@ -246,20 +354,14 @@ button{
   Жаңа жыл алдында саған айтқым келген сөздерім бар.
  </div>
 
- <div class="envelope" id="envelope" onclick="openLetter()">
-  💌
- </div>
+ <div class="envelope" id="envelope" onclick="openLetter()">💌</div>
 
- <div class="hint" id="hint">
-  Хатты ашу үшін бас ❤️
- </div>
+ <div class="hint" id="hint">Хатты ашу үшін бас ❤️</div>
 
  <div id="letter">
-
   <p id="greeting"></p>
 
   <div id="apology">
-
    <p id="p1"></p>
    <p id="p2"></p>
    <p id="p3"></p>
@@ -267,23 +369,13 @@ button{
    <p id="p5"></p>
 
    <div id="question">
-
     Кешіресің бе мені?
-
     <div>
-     <button id="yes" onclick="yesAnswer()">
-      Иаааа ❤️
-     </button>
-
-     <button id="no" onmouseenter="moveNo()" onclick="moveNo()">
-      Жоқ
-     </button>
+     <button id="yes" onclick="yesAnswer()">Иаааа ❤️</button>
+     <button id="no" onmouseenter="moveNo()" onclick="moveNo()">Жоқ</button>
     </div>
-
    </div>
-
   </div>
-
  </div>
 
  <div id="answer">
@@ -296,23 +388,72 @@ button{
 
   <div class="music-player">
 
-   <h3>OG BUDA — Строчки о Бывших</h3>
+   <div class="cover" id="cover">
 
-   <iframe
-    src="https://www.youtube.com/embed?listType=search&list=OG%20BUDA%20Строчки%20о%20бывших"
-    title="OG BUDA — Строчки о Бывших"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-    referrerpolicy="strict-origin-when-cross-origin"
-    allowfullscreen>
-   </iframe>
+    <div class="cover-top">
+     <span>FOR AYARU ❤️</span>
+     <span>2027</span>
+    </div>
 
-   <p class="lyrics">
-    Только моя и больше ничья,<br>
-    только победа, мне не вкатит ничья.
-   </p>
+    <div class="cover-center">
+     <div class="cover-symbol">♡</div>
+
+     <div class="cover-title">
+      Строчки<br>о Бывших
+     </div>
+
+     <div class="cover-artist">OG BUDA</div>
+
+     <div class="cover-lyrics">
+      Только моя и больше ничья,<br>
+      только победа, мне не вкатит ничья.
+     </div>
+    </div>
+
+    <div class="cover-bottom">
+     <span>С ЛЮБОВЬЮ ❤️</span>
+     <span>03:21</span>
+    </div>
+
+   </div>
+
+   <div class="player-controls">
+
+    <div class="track-info">
+     <div>
+      <div class="track-name">Строчки о Бывших</div>
+      <div class="track-artist">OG BUDA</div>
+     </div>
+
+     <button class="play-button" id="playButton" onclick="toggleMusic()">▶</button>
+    </div>
+
+    <input
+     type="range"
+     class="progress"
+     id="progress"
+     min="0"
+     max="100"
+     value="0"
+     step="0.1"
+    >
+
+    <div class="time-row">
+     <span id="currentTime">0:00</span>
+     <span id="duration">0:00</span>
+    </div>
+
+    <div class="music-note">
+     Эта песня теперь связана с тобой ❤️
+    </div>
+
+   </div>
+
+   <audio id="song" preload="metadata">
+    <source src="song.mp3" type="audio/mpeg">
+   </audio>
 
   </div>
-
  </div>
 
 </div>
@@ -321,36 +462,24 @@ button{
 
 let opened=false;
 
-// Печать текста по буквам
 function typeText(element,text,speed,done){
-
  let i=0;
  element.textContent="";
 
  function next(){
-
   if(i<text.length){
-
    element.textContent+=text.charAt(i++);
    setTimeout(next,speed);
-
   }else if(done){
-
    done();
-
   }
-
  }
 
  next();
-
 }
 
-// Открытие письма
 function openLetter(){
-
  if(opened)return;
-
  opened=true;
 
  document.getElementById("envelope").style.display="none";
@@ -360,125 +489,138 @@ function openLetter(){
  const greeting=
  "Жаңа жылыңмен, Айару! ❤️ Ешқашан ауырма, саған зор денсаулық тілеймін. Сабақтарыңды жақсы оқып, алға қойған барлық мақсатыңа жете бер. Ата-анаңды әрдайым қуантып, жүзіңнен күлкі кетпесін. Жаңа жыл саған бақыт, қуаныш және ұмытылмас әдемі сәттер сыйласын!";
 
- typeText(
-  document.getElementById("greeting"),
-  greeting,
-  35,
-  function(){
-
-   // Пауза 3 секунды
-   setTimeout(function(){
-
-    document.getElementById("apology").style.display="block";
-
-    const paragraphs=[
-
-     "Шынымды айтсам, 2026 жылдың жазында танысқан кезімізден бері сені талай рет ренжіткенімді түсінемін. Кейде сөзіммен немесе әрекетіммен көңіліңе тиген болсам, кешірші мені.",
-
-     "Қазір бұрынғыдай араласпай кеткеніміз маған оңай емес. Бірақ соған қарамастан, саған деген сезімім өзгерген жоқ. Мен сені қатты жақсы көремін. Сен мен үшін өте қымбат жансың.",
-
-     "Өткенді өзгерте алмаймын, бірақ қателіктерімді түсініп, бәрін дұрыстауға тырыса аламын. Егер сен де қаласаң, осы жаңа жылда бәрін қайтадан бастап, бір-бірімізді жақсырақ түсінуге мүмкіндік берсек деймін.",
-
-     "Саған тек жақсылық тілеймін. Осы сөздерімді шын жүрегімнен жазғанымды біл.",
-
-     "Сені өзім приваткадан алып тастадым. Өзім бірінші болып «давай, удачи» дедім. Қызғанғандықтан солай істедім. Олай істегенім үшін қатты өкінемін. Мені кешірші, кешіре алсаң."
-
-    ];
-
-    // Каждый абзац печатается отдельно
-    function typeParagraph(index){
-
-     if(index>=paragraphs.length){
-
-      document.getElementById("question").style.display="block";
-      return;
-
-     }
-
-     typeText(
-      document.getElementById("p"+(index+1)),
-      paragraphs[index],
-      35,
-      function(){
-
-       setTimeout(function(){
-        typeParagraph(index+1);
-       },700);
-
-      }
-     );
-
-    }
-
-    typeParagraph(0);
-
-   },3000);
-
-  }
- );
-
-}
-
-// Кнопка «Жоқ»
-function moveNo(){
-
- const button=document.getElementById("no");
-
- button.style.position="relative";
- button.style.left=(Math.random()*140-70)+"px";
- button.style.top=(Math.random()*60-30)+"px";
-
-}
-
-// Кнопка «Иаааа»
-function yesAnswer(){
-
- document.getElementById("question").style.display="none";
- document.getElementById("answer").style.display="block";
-
- // Плавающие сердечки
- for(let i=0;i<25;i++){
+ typeText(document.getElementById("greeting"),greeting,35,function(){
 
   setTimeout(function(){
 
-   const heart=document.createElement("div");
+   document.getElementById("apology").style.display="block";
 
-   heart.className="heart";
-   heart.textContent="❤️";
+   const paragraphs=[
+    "Шынымды айтсам, 2026 жылдың жазында танысқан кезімізден бері сені талай рет ренжіткенімді түсінемін. Кейде сөзіммен немесе әрекетіммен көңіліңе тиген болсам, кешірші мені.",
 
-   heart.style.left=Math.random()*100+"vw";
-   heart.style.fontSize=(18+Math.random()*25)+"px";
+    "Қазір бұрынғыдай араласпай кеткеніміз маған оңай емес. Бірақ соған қарамастан, саған деген сезімім өзгерген жоқ. Мен сені қатты жақсы көремін. Сен мен үшін өте қымбат жансың.",
 
-   document.body.appendChild(heart);
+    "Өткенді өзгерте алмаймын, бірақ қателіктерімді түсініп, бәрін дұрыстауға тырыса аламын. Егер сен де қаласаң, осы жаңа жылда бәрін қайтадан бастап, бір-бірімізді жақсырақ түсінуге мүмкіндік берсек деймін.",
 
-   setTimeout(function(){
-    heart.remove();
-   },4000);
+    "Саған тек жақсылық тілеймін. Осы сөздерімді шын жүрегімнен жазғанымды біл.",
 
-  },i*100);
+    "Сені өзім приваткадан алып тастадым. Өзім бірінші болып «давай, удачи» дедім. Қызғанғандықтан солай істедім. Олай істегенім үшін қатты өкінемін. Мені кешірші, кешіре алсаң."
+   ];
 
- }
+   function typeParagraph(index){
+    if(index>=paragraphs.length){
+     document.getElementById("question").style.display="block";
+     return;
+    }
 
+    typeText(
+     document.getElementById("p"+(index+1)),
+     paragraphs[index],
+     35,
+     function(){
+      setTimeout(function(){
+       typeParagraph(index+1);
+      },700);
+     }
+    );
+   }
+
+   typeParagraph(0);
+
+  },3000);
+ });
 }
 
-// Падающий снег
+function moveNo(){
+ const button=document.getElementById("no");
+ button.style.position="relative";
+ button.style.left=(Math.random()*140-70)+"px";
+ button.style.top=(Math.random()*60-30)+"px";
+}
+
+function yesAnswer(){
+ document.getElementById("question").style.display="none";
+ document.getElementById("answer").style.display="block";
+
+ const song=document.getElementById("song");
+
+ song.play().then(()=>{
+  updatePlayButton();
+ }).catch(()=>{
+  document.getElementById("playButton").textContent="▶";
+ });
+
+ for(let i=0;i<25;i++){
+  setTimeout(function(){
+   const heart=document.createElement("div");
+   heart.className="heart";
+   heart.textContent="❤️";
+   heart.style.left=Math.random()*100+"vw";
+   heart.style.fontSize=(18+Math.random()*25)+"px";
+   document.body.appendChild(heart);
+   setTimeout(()=>heart.remove(),4000);
+  },i*100);
+ }
+}
+
+const song=document.getElementById("song");
+const progress=document.getElementById("progress");
+const cover=document.getElementById("cover");
+
+function updatePlayButton(){
+ const playing=!song.paused;
+ document.getElementById("playButton").textContent=playing?"Ⅱ":"▶";
+ cover.classList.toggle("playing",playing);
+}
+
+function toggleMusic(){
+ if(song.paused){
+  song.play().then(updatePlayButton).catch(()=>{
+   alert("Не удалось запустить музыку. Проверь, что song.mp3 загружен рядом с index.html.");
+  });
+ }else{
+  song.pause();
+  updatePlayButton();
+ }
+}
+
+function formatTime(seconds){
+ if(!Number.isFinite(seconds))return "0:00";
+ const minutes=Math.floor(seconds/60);
+ const secs=Math.floor(seconds%60);
+ return minutes+":"+String(secs).padStart(2,"0");
+}
+
+song.addEventListener("loadedmetadata",function(){
+ document.getElementById("duration").textContent=formatTime(song.duration);
+});
+
+song.addEventListener("timeupdate",function(){
+ if(Number.isFinite(song.duration)&&song.duration>0){
+  progress.value=(song.currentTime/song.duration)*100;
+ }
+ document.getElementById("currentTime").textContent=formatTime(song.currentTime);
+});
+
+song.addEventListener("play",updatePlayButton);
+song.addEventListener("pause",updatePlayButton);
+song.addEventListener("ended",updatePlayButton);
+
+progress.addEventListener("input",function(){
+ if(Number.isFinite(song.duration)){
+  song.currentTime=(progress.value/100)*song.duration;
+ }
+});
+
 setInterval(function(){
-
  const snow=document.createElement("div");
-
  snow.className="snow";
  snow.textContent="❄";
-
  snow.style.left=Math.random()*100+"vw";
  snow.style.fontSize=(10+Math.random()*15)+"px";
  snow.style.animationDuration=(5+Math.random()*6)+"s";
-
  document.body.appendChild(snow);
-
- setTimeout(function(){
-  snow.remove();
- },11000);
-
+ setTimeout(()=>snow.remove(),11000);
 },250);
 
 </script>
